@@ -1,0 +1,523 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #040812;
+  --color-velvet: #091122;
+  --color-plum: #101d38;
+  --color-violet-brand: #3b82f6;
+  --color-violet-soft: #60a5fa;
+
+  /* Remap legacy violet/purple utility tokens cleanly to a cohesive Electric Sapphire Blue palette */
+  --color-violet-50: #eff6ff;
+  --color-violet-100: #dbeafe;
+  --color-violet-200: #bfdbfe;
+  --color-violet-300: #93c5fd;
+  --color-violet-400: #60a5fa;
+  --color-violet-500: #3b82f6;
+  --color-violet-600: #2563eb;
+  --color-violet-700: #1d4ed8;
+  --color-violet-800: #1e40af;
+  --color-violet-900: #1e3a8a;
+  --color-violet-950: #172554;
+
+  --color-purple-50: #f0f9ff;
+  --color-purple-100: #e0f2fe;
+  --color-purple-200: #bae6fd;
+  --color-purple-300: #7dd3fc;
+  --color-purple-400: #38bdf8;
+  --color-purple-500: #0ea5e9;
+  --color-purple-600: #0284c7;
+  --color-purple-700: #0369a1;
+  --color-purple-800: #075985;
+  --color-purple-900: #0c4a6e;
+  --color-purple-950: #082f49;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #040812;
+    color: #f0f5ff;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, textarea {
+    outline-color: rgba(96, 165, 250, 0.78);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle blue scrollbar */
+.ik-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(96, 165, 250, 0.24) transparent;
+  scroll-behavior: smooth;
+}
+
+.ik-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ik-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ik-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(96, 165, 250, 0.2);
+  border-radius: 9999px;
+}
+
+.ik-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(96, 165, 250, 0.4);
+}
+
+/* Smooth glass surfaces in deep obsidian-blue */
+.ik-glass {
+  background: rgba(6, 13, 28, 0.84);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+}
+
+.ik-glass-strong {
+  background: rgba(5, 11, 24, 0.93);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+}
+
+/* Sleek audio slider with sapphire hover halo */
+.ik-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ik-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.ik-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.28), 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease, box-shadow 160ms ease;
+}
+
+.ik-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.28), 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
+}
+
+@media (hover: hover) {
+  .ik-range-reveal::-webkit-slider-thumb {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  .group\/slider:hover .ik-range-reveal::-webkit-slider-thumb,
+  .group\/slider:focus-within .ik-range-reveal::-webkit-slider-thumb {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.32), 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+  .ik-range-reveal::-moz-range-thumb {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  .group\/slider:hover .ik-range-reveal::-moz-range-thumb,
+  .group\/slider:focus-within .ik-range-reveal::-moz-range-thumb {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.32), 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Equalizer bar motion */
+@keyframes ik-eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.ik-eq-bar {
+  transform-origin: bottom center;
+  animation: ik-eq-bounce 860ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes ik-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ik-animate-in {
+  animation: ik-fade-up 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ik-sheet-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ik-sheet-in {
+  animation: ik-sheet-up 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ik-fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ik-fade-in {
+  animation: ik-fade-only 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ik-row-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ik-row-in {
+  animation: ik-row-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ik-player-slide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ik-player-in {
+  animation: ik-player-slide 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ik-toast-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 10px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+.ik-toast-in {
+  animation: ik-toast-pop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ik-shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ik-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(96, 165, 250, 0.16) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: ik-shimmer-sweep 1.5s ease-in-out infinite;
+}
+
+@keyframes ik-fullscreen-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ik-fullscreen-in {
+  animation: ik-fullscreen-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ik-ambient-pulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+}
+
+.ik-ambient-breathe {
+  animation: ik-ambient-pulse 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Smooth tactile hover & press across interactive controls */
+button,
+a {
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms ease,
+    opacity 180ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+input {
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-eq-bar,
+  .ik-animate-in,
+  .ik-sheet-in,
+  .ik-fade-in,
+  .ik-row-in,
+  .ik-player-in,
+  .ik-toast-in,
+  .ik-shimmer,
+  .ik-fullscreen-in,
+  .ik-ambient-breathe,
+  .ik-splash-wrap,
+  .ik-splash-mark,
+  .ik-splash-ring,
+  .ik-splash-text,
+  .ik-view-enter,
+  .ik-art-alive,
+  .ik-vinyl-spin,
+  .ik-stage-switch {
+    animation: none !important;
+  }
+  button,
+  a,
+  input {
+    transition: none !important;
+  }
+}
+
+/* Smooth GPU-composited app opening animation (transform + opacity only) */
+@keyframes ik-splash-fade-out {
+  0%, 70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+    visibility: hidden;
+  }
+}
+
+@keyframes ik-splash-mark-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.84);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ik-splash-ring-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  45% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes ik-splash-text-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ik-splash-wrap {
+  animation: ik-splash-fade-out 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.ik-splash-mark {
+  animation: ik-splash-mark-pop 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
+}
+
+.ik-splash-ring {
+  animation: ik-splash-ring-pulse 780ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  will-change: opacity, transform;
+}
+
+.ik-splash-text {
+  animation: ik-splash-text-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+  will-change: opacity, transform;
+}
+
+/* Low-RAM rendering optimization: skip layout/paint for offscreen song rows */
+.ik-row-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: 72px;
+}
+
+/* Lighter blur on mobile / low-RAM GPUs for silky 60fps scrolling */
+@media (max-width: 768px) {
+  .ik-glass {
+    background: rgba(6, 13, 28, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .ik-glass-strong {
+    background: rgba(5, 11, 24, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .ik-ambient-breathe {
+    animation: none;
+  }
+}
+
+/* Alive GPU-only page & audio-stage transitions */
+@keyframes ik-view-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ik-view-enter {
+  animation: ik-view-slide-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes ik-art-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+.ik-art-alive {
+  animation: ik-art-breathe 3.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ik-vinyl-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ik-vinyl-spin {
+  animation: ik-vinyl-rotate 16s linear infinite;
+  will-change: transform;
+}
+
+@keyframes ik-stage-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ik-stage-switch {
+  animation: ik-stage-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

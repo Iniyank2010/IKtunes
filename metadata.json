@@ -1,0 +1,6 @@
+{
+  "name": "IKtunes",
+  "description": "A premium black and deep purple music streaming web app with curated albums, playlists, favourites, search, and royalty-free live audio playback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

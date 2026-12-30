@@ -1,0 +1,56 @@
+{
+  "id": "/",
+  "name": "IKtunes — Stream in Deep Focus",
+  "short_name": "IKtunes",
+  "description": "Stream Tamil movie hits, Live Tamil FM Radio, and your personal music library in a sleek obsidian-blue player.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#040812",
+  "theme_color": "#040812",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/iktunes-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tamil Hits",
+      "short_name": "Tamil",
+      "url": "/?tab=tamil"
+    },
+    {
+      "name": "Live Tamil FM",
+      "short_name": "Tamil FM",
+      "url": "/?tab=radio"
+    },
+    {
+      "name": "Search Songs",
+      "short_name": "Search",
+      "url": "/?tab=search"
+    }
+  ]
+}

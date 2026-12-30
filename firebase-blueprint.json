@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private minimal user profile for an authenticated IKtunes listener.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Listener display name.",
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "displayName", "updatedAt"]
+    },
+    "UserPlaylist": {
+      "title": "UserPlaylist",
+      "description": "A user-created music playlist synced across devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the playlist owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Playlist display title.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional playlist description.",
+          "maxLength": 180
+        },
+        "accentHex": {
+          "type": "string",
+          "description": "Hex tint color for the playlist card.",
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "trackIds": {
+          "type": "array",
+          "description": "Ordered list of track IDs (maximum 100 tracks)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": ["ownerId", "name", "description", "accentHex", "trackIds", "createdAt", "updatedAt"]
+    },
+    "FavouriteTrack": {
+      "title": "FavouriteTrack",
+      "description": "A track bookmarked as a favourite by the listener.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the listener.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "description": "Catalog track ID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when favourited."
+        }
+      },
+      "required": ["ownerId", "trackId", "addedAt"]
+    },
+    "RecentPlay": {
+      "title": "RecentPlay",
+      "description": "Most recent play timestamp for a track in a listener's history.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the listener.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "description": "Catalog track ID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the track was last played."
+        }
+      },
+      "required": ["ownerId", "trackId", "playedAt"]
+    },
+    "YouTubeCacheEntry": {
+      "title": "YouTubeCacheEntry",
+      "description": "Shared non-PII mapping from a track ID to a verified embeddable YouTube video ID so listeners share resolved lookups without wasting API quota.",
+      "type": "object",
+      "properties": {
+        "trackId": {
+          "type": "string",
+          "description": "Sanitized track ID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "videoId": {
+          "type": "string",
+          "description": "11-character YouTube video ID.",
+          "minLength": 11,
+          "maxLength": 11,
+          "pattern": "^[A-Za-z0-9_\\-]{11}$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Resolved YouTube video title.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "channelTitle": {
+          "type": "string",
+          "description": "YouTube channel display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "isOfficialChannel": {
+          "type": "boolean",
+          "description": "Whether the channel ID is in the verified official music label list."
+        },
+        "savedBy": {
+          "type": "string",
+          "description": "UID of the verified listener who stored this cache entry.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this mapping was saved."
+        }
+      },
+      "required": ["trackId", "videoId", "title", "channelTitle", "isOfficialChannel", "savedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Minimal private profile doc owned exclusively by userId."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylist" },
+      "description": "Playlists owned and managed exclusively by userId."
+    },
+    "/users/{userId}/favourites/{trackId}": {
+      "schema": { "$ref": "#/entities/FavouriteTrack" },
+      "description": "Favourite tracks saved exclusively by userId."
+    },
+    "/users/{userId}/recent/{trackId}": {
+      "schema": { "$ref": "#/entities/RecentPlay" },
+      "description": "Deduplicated recently played history owned exclusively by userId."
+    },
+    "/youtubeCache/{trackId}": {
+      "schema": { "$ref": "#/entities/YouTubeCacheEntry" },
+      "description": "Shared resolved YouTube video ID cache (single-doc get only, verified write, upgradeable only to official channel)."
+    }
+  }
+}

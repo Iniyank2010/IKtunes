@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local cache and AI Studio internal logs
+.cache/
+.aistudio/
+public/assets/aistudio/
+*.jks
+*.p12
+*.pem
+*.key
